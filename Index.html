@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Algebra for Form One | Interactive Math Class</title>
+    <!-- Google Fonts & simple styling reset -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f1f5fc 0%, #e9eff8 100%);
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            padding: 2rem 1.5rem;
+            line-height: 1.5;
+        }
+
+        /* main container */
+        .algebra-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(2px);
+            border-radius: 2.5rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            padding: 1.8rem 2rem 2.5rem;
+            transition: all 0.2s;
+        }
+
+        /* header area */
+        .hero {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            border-bottom: 2px dashed #cbd5e1;
+            padding-bottom: 1.8rem;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #0f2b3d, #1e4a76);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.5rem;
+        }
+        .hero .tagline {
+            font-size: 1.2rem;
+            color: #2c5f8a;
+            font-weight: 500;
+            background: #e6f0fa;
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+        }
+        .grade-badge {
+            background: #1e3a5f;
+            color: white;
+            border-radius: 60px;
+            padding: 0.25rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 0.8rem;
+        }
+
+        /* two column layout: lesson / interactive */
+        .class-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        .lesson-panel {
+            flex: 1.2;
+            min-width: 260px;
+        }
+        .interactive-panel {
+            flex: 1;
+            min-width: 280px;
+            background: #ffffffcc;
+            backdrop-filter: blur(4px);
+            border-radius: 2rem;
+            padding: 1.4rem 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255,255,255,0.7);
+        }
+
+        /* card style */
+        .concept-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.03);
+            border: 1px solid #e2edf7;
+            transition: transform 0.1s ease;
+        }
+        .concept-card h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #0f3b5c;
+            border-left: 5px solid #f59e0b;
+            padding-left: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .concept-card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 0.8rem 0 0.4rem;
+            color: #2c3e66;
+        }
+        .example-box {
+            background: #fef9e6;
+            padding: 0.9rem 1.2rem;
+            border-radius: 1rem;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-weight: 500;
+            border-left: 4px solid #f59e0b;
+        }
+        .vocab {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin: 1rem 0;
+        }
+        .vocab span {
+            background: #eef2ff;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .btn-practice {
+            background: #1e4a76;
+            border: none;
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .btn-practice:hover {
+            background: #0f3554;
+            transform: scale(0.98);
+        }
+
+        /* interactive area */
+        .quiz-area h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .expression-builder {
+            background: #f8fafc;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            margin: 1.2rem 0;
+            border: 1px solid #cbdff2;
+        }
+        .question {
+            background: #eef3fc;
+            padding: 1rem;
+            border-radius: 1.2rem;
+            font-weight: 600;
+            font-size: 1.3rem;
+            text-align: center;
+            margin: 1rem 0;
+            font-family: monospace;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin: 1rem 0;
+        }
+        input {
+            padding: 0.8rem 1rem;
+            border-radius: 2rem;
+            border: 1px solid #cbd5e1;
+            font-size: 1rem;
+            font-family: monospace;
+            background: white;
+            outline: none;
+            transition: 0.2s;
+            text-align: center;
+        }
+        input:focus {
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 3px rgba(245,158,11,0.2);
+        }
+        .feedback {
+            font-size: 0.95rem;
+            padding: 0.6rem;
+            border-radius: 1rem;
+            text-align: center;
+            font-weight: 500;
+        }
+        .correct-feedback { background: #d1fae5; color: #065f46; }
+        .wrong-feedback { background: #ffe4e2; color: #b91c1c; }
+        .neutral-feedback { background: #f1f5f9; color: #334155; }
+
+        .btn-check {
+            background: #f59e0b;
+            border: none;
+            padding: 0.7rem;
+            border-radius: 3rem;
+            font-weight: bold;
+            color: #2c2c2c;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 0.5rem;
+        }
+        .btn-check:hover {
+            background: #e6900a;
+            transform: translateY(-1px);
+        }
+        .next-btn {
+            background: #334155;
+            color: white;
+            margin-top: 0.5rem;
+        }
+        .next-btn:hover {
+            background: #1e2a3a;
+        }
+        .scoreboard {
+            margin-top: 1.8rem;
+            background: #e9f3fa;
+            border-radius: 1.2rem;
+            padding: 0.8rem;
+            text-align: center;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        hr {
+            margin: 1rem 0;
+            border-color: #e2edf7;
+        }
+        footer {
+            text-align: center;
+            margin-top: 2.5rem;
+            font-size: 0.8rem;
+            color: #4b6a8b;
+        }
+        @media (max-width: 800px) {
+            .algebra-container { padding: 1rem; }
+            .hero h1 { font-size: 1.9rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="algebra-container">
+    <div class="hero">
+        <h1>✦ Algebra Adventure ✦</h1>
+        <div class="tagline">Form One · Introduction to Variables & Expressions</div>
+        <div class="grade-badge">📐 Grade 7 (Form 1) | Cambridge & KICD aligned</div>
+    </div>
+
+    <div class="class-grid">
+        <!-- LEFT: TEACHING CONTENT -->
+        <div class="lesson-panel">
+            <div class="concept-card">
+                <h2>📘 What is Algebra?</h2>
+                <p>Algebra uses <strong>letters (variables)</strong> to represent unknown numbers. It’s like a puzzle where symbols stand for values we don't know yet. In Form One, we learn how to build, simplify, and evaluate algebraic expressions.</p>
+                <div class="vocab">
+                    <span>🔤 Variable</span>
+                    <span>➕ Coefficient</span>
+                    <span>✖️ Constant</span>
+                    <span>📏 Expression</span>
+                    <span>⚖️ Equation</span>
+                </div>
+            </div>
+
+            <div class="concept-card">
+                <h2>🔑 Key Vocabulary</h2>
+                <ul style="margin-left: 1.2rem; list-style-type: circle;">
+                    <li><strong>Variable</strong> – a symbol (like x, y, a) that stands for an unknown number.</li>
+                    <li><strong>Coefficient</strong> – the number multiplied by a variable (e.g., in 3x, 3 is coefficient).</li>
+                    <li><strong>Constant</strong> – a fixed number (e.g., 5, -2, 10).</li>
+                    <li><strong>Algebraic expression</strong> – combination of variables, numbers, and operations (e.g., 2x + 3).</li>
+                </ul>
+            </div>
+
+            <div class="concept-card">
+                <h2>🧪 Examples & Warm-up</h2>
+                <div class="example-box">
+                    🌟 <strong>Example 1:</strong> Write an expression for "three more than a number n"<br>
+                    → <code>n + 3</code>
+                </div>
+                <div class="example-box">
+                    🌟 <strong>Example 2:</strong> "Twice a number decreased by 5" where number = y<br>
+                    → <code>2y - 5</code>
+                </div>
+                <div class="example-box">
+                    🌟 <strong>Example 3:</strong> Evaluate <code>4x + 2</code> when x = 3 <br>
+                    → 4×3 + 2 = 12 + 2 = <strong>14</strong>
+                </div>
+                <p style="margin-top: 0.5rem;">⭐ <strong>Tip:</strong> Always replace the variable with its given value, then follow order of operations (multiplication before addition).</p>
+            </div>
+
+            <div class="concept-card">
+                <h2>📝 Practice Together</h2>
+                <p>Try the interactive quiz on the right! Build expressions and evaluate them step by step. The more you practice, the better you'll understand how letters and numbers work together.</p>
+                <button class="btn-practice" id="scrollToQuizBtn">🎯 Jump to Practice Zone →</button>
+            </div>
+        </div>
+
+        <!-- RIGHT: INTERACTIVE LEARNING MODULE -->
+        <div class="interactive-panel" id="quizPanel">
+            <div class="quiz-area">
+                <h3>✏️ Interactive Algebra <span style="font-size:1.2rem;">🧠</span></h3>
+                <p style="margin-bottom: 0.6rem;">Translate phrase → expression → evaluate!</p>
+                <div class="expression-builder">
+                    <div style="font-weight: 600; margin-bottom: 0.3rem;">🎲 Current challenge:</div>
+                    <div class="question" id="questionText">Loading ...</div>
+                    <div class="input-group">
+                        <label for="userAnswer">📌 Your answer (numeric value):</label>
+                        <input type="number" id="userAnswer" placeholder="Type number here ..." step="any">
+                        <button class="btn-check" id="checkAnswerBtn">✅ Check Answer</button>
+                        <button class="btn-check next-btn" id="nextQuestionBtn">⏩ Next Question</button>
+                    </div>
+                    <div id="feedbackMsg" class="feedback neutral-feedback">✨ Enter your answer and click check.</div>
+                </div>
+                <div class="scoreboard">
+                    <span>🏆 Score</span>
+                    <span id="scoreValue">0</span>
+                    <span>⭐ Correct answers</span>
+                </div>
+                <hr>
+                <div style="background: #ffffffb3; border-radius: 1rem; padding: 0.8rem; margin-top: 0.4rem;">
+                    <p style="font-weight: 600; margin-bottom: 0.3rem;">📖 Expression Builder Tip</p>
+                    <p style="font-size: 0.85rem;">Read the phrase carefully, form the algebraic expression, then substitute the given variable value to get the final number answer. For example: "double a number t plus 4, when t=5" → 2t+4 → 2×5+4=14</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        🌟 Form One Algebra | Master variables, coefficients & evaluation | Keep practicing every day!
+    </footer>
+</div>
+
+<script>
+    // Interactive question bank: each object has phrase, expressionTemplate (string for humans, not used in eval but for description),
+    // variable assignment, and value for variable, and correct numeric answer.
+    // Also we store explanation for the student 
+    const questions = [
+        {
+            phrase: "A number x increased by 8. If x = 4, what is the value?",
+            expressionDesc: "x + 8",
+            variable: "x",
+            varValue: 4,
+            answer: 12,
+            explanation: "x + 8 = 4 + 8 = 12"
+        },
+        {
+            phrase: "Twice a number y (2 × y). If y = 7, find the value.",
+            expressionDesc: "2y",
+            variable: "y",
+            varValue: 7,
+            answer: 14,
+            explanation: "2 × 7 = 14"
+        },
+        {
+            phrase: "5 less than a number m (m - 5). If m = 12, evaluate.",
+            expressionDesc: "m - 5",
+            variable: "m",
+            varValue: 12,
+            answer: 7,
+            explanation: "12 - 5 = 7"
+        },
+        {
+            phrase: "The sum of 3 times a number p and 4 (3p + 4). If p = 5, calculate.",
+            expressionDesc: "3p + 4",
+            variable: "p",
+            varValue: 5,
+            answer: 19,
+            explanation: "3×5 + 4 = 15+4=19"
+        },
+        {
+            phrase: "A number z divided by 2 (z/2). If z = 18, what is the result?",
+            expressionDesc: "z ÷ 2",
+            variable: "z",
+            varValue: 18,
+            answer: 9,
+            explanation: "18 ÷ 2 = 9"
+        },
+        {
+            phrase: "7 more than the product of 4 and a number k (4k + 7). If k = 3, evaluate.",
+            expressionDesc: "4k + 7",
+            variable: "k",
+            varValue: 3,
+            answer: 19,
+            explanation: "4×3 + 7 = 12+7=19"
+        },
+        {
+            phrase: "Double a number a, then add 10 (2a + 10). When a = 6, value?",
+            expressionDesc: "2a + 10",
+            variable: "a",
+            varValue: 6,
+            answer: 22,
+            explanation: "2×6 + 10 = 12+10=22"
+        },
+        {
+            phrase: "The difference between 20 and a number w (20 - w). If w = 9, find value.",
+            expressionDesc: "20 - w",
+            variable: "w",
+            varValue: 9,
+            answer: 11,
+            explanation: "20 - 9 = 11"
+        },
+        {
+            phrase: "Half of a number h (h/2). If h = 24, calculate.",
+            expressionDesc: "h ÷ 2",
+            variable: "h",
+            varValue: 24,
+            answer: 12,
+            explanation: "24 ÷ 2 = 12"
+        },
+        {
+            phrase: "Three times a number t, minus 4 (3t - 4). Evaluate when t = 8.",
+            expressionDesc: "3t - 4",
+            variable: "t",
+            varValue: 8,
+            answer: 20,
+            explanation: "3×8 - 4 = 24-4=20"
+        }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let answered = false;      // prevent double scoring on same question
+    let currentQuestionObj = null;
+
+    // DOM elements
+    const questionTextEl = document.getElementById("questionText");
+    const userAnswerInput = document.getElementById("userAnswer");
+    const checkBtn = document.getElementById("checkAnswerBtn");
+    const nextBtn = document.getElementById("nextQuestionBtn");
+    const feedbackMsgDiv = document.getElementById("feedbackMsg");
+    const scoreSpan = document.getElementById("scoreValue");
+    const scrollBtn = document.getElementById("scrollToQuizBtn");
+
+    // Load question into UI
+    function loadQuestion() {
+        answered = false;
+        userAnswerInput.value = '';
+        userAnswerInput.disabled = false;
+        checkBtn.disabled = false;
+        // remove special styling classes
+        feedbackMsgDiv.className = "feedback neutral-feedback";
+        feedbackMsgDiv.innerHTML = "🤔 Read the phrase, substitute the value, then type your answer!";
+        
+        currentQuestionObj = questions[currentQuestionIndex];
+        // Build detailed prompt: show phrase + given variable value.
+        const phraseRaw = currentQuestionObj.phrase;
+        const varName = currentQuestionObj.variable;
+        const varVal = currentQuestionObj.varValue;
+        const expressionDesc = currentQuestionObj.expressionDesc;
+        // Show full context
+        questionTextEl.innerHTML = `
+            <div style="font-size:0.9rem; font-family:Inter;">📌 ${phraseRaw}</div>
+            <div style="background:#eef2ff; margin-top:8px; padding:6px; border-radius:16px; font-size:1rem;">
+                🔢 Given: ${varName} = ${varVal} &nbsp;&nbsp;| Expression: ${expressionDesc}
+            </div>
+            <div style="font-size:0.8rem; margin-top:6px;">🎯 Calculate the numeric value.</div>
+        `;
+    }
+
+    // Update score display
+    function updateScoreUI() {
+        scoreSpan.innerText = score;
+    }
+
+    // Check current answer
+    function handleCheckAnswer() {
+        if (answered) {
+            feedbackMsgDiv.className = "feedback wrong-feedback";
+            feedbackMsgDiv.innerHTML = "⚠️ You already answered this question! Click 'Next Question' to try a new one.";
+            return;
+        }
+        const rawAnswer = userAnswerInput.value.trim();
+        if (rawAnswer === "") {
+            feedbackMsgDiv.className = "feedback wrong-feedback";
+            feedbackMsgDiv.innerHTML = "📛 Please enter a number answer.";
+            return;
+        }
+        const userNum = Number(rawAnswer);
+        if (isNaN(userNum)) {
+            feedbackMsgDiv.className = "feedback wrong-feedback";
+            feedbackMsgDiv.innerHTML = "🔢 That's not a valid number. Try again!";
+            return;
+        }
+        const correctAns = currentQuestionObj.answer;
+        if (Math.abs(userNum - correctAns) < 0.0001) { // allow floating tolerance
+            // correct
+            if (!answered) {
+                score++;
+                updateScoreUI();
+                answered = true;
+                feedbackMsgDiv.className = "feedback correct-feedback";
+                feedbackMsgDiv.innerHTML = `✅ Perfect! ${currentQuestionObj.explanation}. +1 point 🎉`;
+                userAnswerInput.disabled = true;
+                checkBtn.disabled = true;
+            }
+        } else {
+            feedbackMsgDiv.className = "feedback wrong-feedback";
+            feedbackMsgDiv.innerHTML = `❌ Oops! The correct answer is ${correctAns}. ${currentQuestionObj.explanation}. Keep practicing!`;
+            answered = true;   // to avoid cheating, but we don't increase score, however we mark answered so they can't retry this one.
+            userAnswerInput.disabled = true;
+            checkBtn.disabled = true;
+        }
+    }
+
+    // next question - cycle through all, loop at end
+    function nextQuestion() {
+        // move to next index (circular or stop? Make it loop and reset but show end message with restart?)
+        if (currentQuestionIndex + 1 < questions.length) {
+            currentQuestionIndex++;
+        } else {
+            // reached end: reset or celebration? We'll reset to 0 but show a congratulation message
+            currentQuestionIndex = 0;
+            // optional sweet message but keep fun: show extra feedback
+            feedbackMsgDiv.className = "feedback neutral-feedback";
+            feedbackMsgDiv.innerHTML = "🎉 Excellent! You completed a full round — starting again from question 1. Keep mastering algebra! 🚀";
+            // keep score, we don't reset score, but we keep building. It's good for unlimited practice
+            loadQuestion();
+            updateScoreUI();
+            return;
+        }
+        loadQuestion();
+        updateScoreUI(); // ensures score stays
+        // enable inputs and reset answer flag
+        answered = false;
+        userAnswerInput.disabled = false;
+        checkBtn.disabled = false;
+        feedbackMsgDiv.className = "feedback neutral-feedback";
+        if (currentQuestionIndex === 0) {
+            // additional flair maybe
+        }
+    }
+
+    // reset the entire quiz for extra "new game" vibe? optional but we can provide but not needed
+    function resetQuiz() {
+        if (confirm("Reset your score? This will start from first question and set score to 0.")) {
+            score = 0;
+            currentQuestionIndex = 0;
+            updateScoreUI();
+            loadQuestion();
+            answered = false;
+            userAnswerInput.disabled = false;
+            checkBtn.disabled = false;
+            feedbackMsgDiv.className = "feedback neutral-feedback";
+            feedbackMsgDiv.innerHTML = "✨ Score reset! Try again. Good luck!";
+        }
+    }
+
+    // scroll to quiz smoothly
+    function scrollToQuiz() {
+        const quizPanel = document.getElementById("quizPanel");
+        quizPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // event binding
+    checkBtn.addEventListener("click", handleCheckAnswer);
+    nextBtn.addEventListener("click", nextQuestion);
+    scrollBtn.addEventListener("click", scrollToQuiz);
+    
+    // optional: attach a reset combo? add a reset button?
+    // we can add small reset link in scoreboard area? let's enhance scoreboard with reset option nicely
+    const scoreboardDiv = document.querySelector(".scoreboard");
+    const resetSpan = document.createElement("span");
+    resetSpan.innerText = "🔄 Reset";
+    resetSpan.style.cursor = "pointer";
+    resetSpan.style.fontWeight = "500";
+    resetSpan.style.fontSize = "0.8rem";
+    resetSpan.style.background = "#cfdfed";
+    resetSpan.style.padding = "0.2rem 0.7rem";
+    resetSpan.style.borderRadius = "40px";
+    resetSpan.style.marginLeft = "auto";
+    resetSpan.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (confirm("Reset your score and start from question 1?")) {
+            score = 0;
+            currentQuestionIndex = 0;
+            updateScoreUI();
+            loadQuestion();
+            answered = false;
+            userAnswerInput.disabled = false;
+            checkBtn.disabled = false;
+            feedbackMsgDiv.className = "feedback neutral-feedback";
+            feedbackMsgDiv.innerHTML = "🔄 Score & progress reset. Let's learn algebra!";
+        }
+    });
+    scoreboardDiv.appendChild(resetSpan);
+    
+    // Load first question
+    loadQuestion();
+    updateScoreUI();
+    
+    // extra: display sample explanation on load
+    console.log("Form one algebra interactive ready");
+</script>
+</body>
+</html>
